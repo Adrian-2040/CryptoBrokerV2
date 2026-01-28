@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_Risk" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.14.0">
+  <decision id="cryptoRiskAssessment" name="Ocena Ryzyka Transakcji Krypto" camunda:historyTimeToLive="180">
+    <decisionTable id="DecisionTable_Risk" hitPolicy="FIRST">
+      <input id="Input_Amount" label="Kwota (USD)" camunda:inputVariable="kwota">
+        <inputExpression id="InputExpression_Amount" typeRef="double">
+          <text>kwota</text>
+        </inputExpression>
+      </input>
+      <input id="Input_UserLevel" label="Poziom użytkownika" camunda:inputVariable="userLevel">
+        <inputExpression id="InputExpression_UserLevel" typeRef="string">
+          <text>userLevel</text>
+        </inputExpression>
+      </input>
+      <input id="Input_Volatility" label="Zmienność (%)" camunda:inputVariable="volatility">
+        <inputExpression id="InputExpression_Volatility" typeRef="double">
+          <text>volatility</text>
+        </inputExpression>
+      </input>
+      <output id="Output_Risk" label="Poziom ryzyka" name="riskLevel" typeRef="string" />
+      <rule id="DecisionRule_1">
+        <inputEntry id="UnaryTests_Amount_1">
+          <text>&gt;= 100000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Volatility_1">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Risk_1">
+          <text>"HIGH"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_2">
+        <inputEntry id="UnaryTests_Amount_2">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_2">
+          <text>"BEGINNER"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Volatility_2">
+          <text>&gt; 15</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Risk_2">
+          <text>"HIGH"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_3">
+        <inputEntry id="UnaryTests_Amount_3">
+          <text>&gt;= 50000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Volatility_3">
+          <text>&gt; 10</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Risk_3">
+          <text>"MEDIUM"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_4">
+        <inputEntry id="UnaryTests_Amount_4">
+          <text>&lt; 10000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_4">
+          <text>"ADVANCED","EXPERT"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Volatility_4">
+          <text>&lt; 10</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Risk_4">
+          <text>"LOW"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_5">
+        <inputEntry id="UnaryTests_Amount_5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Volatility_5">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Risk_5">
+          <text>"MEDIUM"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

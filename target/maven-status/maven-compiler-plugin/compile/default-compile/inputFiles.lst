@@ -1,0 +1,16 @@
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\controller\ProcessController.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\CryptoBrokerApplication.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\PobierzCeneKrypto.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\PowiadomAdmin.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\SprawdzPortfel.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\SprawdzPosiadanie.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\SprawdzSrodki.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\UstawCeneManualnie.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\WalidujUzytkownika.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\WycofajTransakcje.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\WykonajKupno.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\WykonajSprzedaz.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\WyslijMessageTransakcja.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\WyslijPotwierdzenie.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\ZapiszTransakcje.java
+C:\Users\USER\Downloads\backend\cryptobroker\src\main\java\com\example\cryptobroker\process\ZglosIncydent.java

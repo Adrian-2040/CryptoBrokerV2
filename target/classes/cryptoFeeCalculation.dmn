@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_Fee" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.14.0">
+  <decision id="cryptoFeeCalculation" name="Kalkulator Prowizji Krypto" camunda:historyTimeToLive="180">
+    <decisionTable id="DecisionTable_Fee" hitPolicy="FIRST">
+      <input id="Input_Kwota" label="Kwota transakcji (USD)" camunda:inputVariable="kwota">
+        <inputExpression id="InputExpression_Kwota" typeRef="double">
+          <text>kwota</text>
+        </inputExpression>
+      </input>
+      <input id="Input_UserLevel" label="Poziom użytkownika" camunda:inputVariable="userLevel">
+        <inputExpression id="InputExpression_UserLevel" typeRef="string">
+          <text>userLevel</text>
+        </inputExpression>
+      </input>
+      <input id="Input_Akcja" label="Typ akcji" camunda:inputVariable="akcja">
+        <inputExpression id="InputExpression_Akcja" typeRef="string">
+          <text>akcja</text>
+        </inputExpression>
+      </input>
+      <output id="Output_Prowizja" label="Prowizja (%)" name="prowizja" typeRef="double" />
+      <rule id="DecisionRule_Fee_1">
+        <inputEntry id="UnaryTests_Kwota_1">
+          <text>&gt;= 100000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_1">
+          <text>"EXPERT"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Akcja_1">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Prowizja_1">
+          <text>0.3</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_Fee_2">
+        <inputEntry id="UnaryTests_Kwota_2">
+          <text>&gt;= 50000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_2">
+          <text>"ADVANCED","EXPERT"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Akcja_2">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Prowizja_2">
+          <text>0.5</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_Fee_3">
+        <inputEntry id="UnaryTests_Kwota_3">
+          <text>&lt; 10000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_3">
+          <text>"BEGINNER"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Akcja_3">
+          <text>"KUP"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Prowizja_3">
+          <text>2.0</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_Fee_4">
+        <inputEntry id="UnaryTests_Kwota_4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Akcja_4">
+          <text>"SPRZEDAJ"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Prowizja_4">
+          <text>0.8</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_Fee_5">
+        <inputEntry id="UnaryTests_Kwota_5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_UserLevel_5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_Akcja_5">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_Prowizja_5">
+          <text>1.0</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

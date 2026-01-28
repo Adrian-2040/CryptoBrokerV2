@@ -1,0 +1,16 @@
+com\example\cryptobroker\process\ZapiszTransakcje.class
+com\example\cryptobroker\CryptoBrokerApplication.class
+com\example\cryptobroker\process\PowiadomAdmin.class
+com\example\cryptobroker\process\WykonajSprzedaz.class
+com\example\cryptobroker\process\UstawCeneManualnie.class
+com\example\cryptobroker\controller\ProcessController.class
+com\example\cryptobroker\process\ZglosIncydent.class
+com\example\cryptobroker\process\SprawdzPosiadanie.class
+com\example\cryptobroker\process\WykonajKupno.class
+com\example\cryptobroker\process\PobierzCeneKrypto.class
+com\example\cryptobroker\process\WycofajTransakcje.class
+com\example\cryptobroker\process\WalidujUzytkownika.class
+com\example\cryptobroker\process\SprawdzSrodki.class
+com\example\cryptobroker\process\SprawdzPortfel.class
+com\example\cryptobroker\process\WyslijMessageTransakcja.class
+com\example\cryptobroker\process\WyslijPotwierdzenie.class
